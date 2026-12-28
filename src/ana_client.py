@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import quote, urlencode
 
 ANA_BASE = "https://www.ana.gov.br/hidrowebservice/EstacoesTelemetricas"
-USER_AGENT = "BrazilFloodMap/0.2 (+https://igapo.tech/)"
+USER_AGENT = "SouthAmericaFloodMap/0.2 (+https://igapo.tech/)"
 BRT_TZ = timezone(timedelta(hours=-3))
 
 

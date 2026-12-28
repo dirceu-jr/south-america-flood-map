@@ -18,7 +18,7 @@ import aiohttp
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "public" / "data"
 ANA_BASE = "https://www.ana.gov.br/hidrowebservice/EstacoesTelemetricas"
-USER_AGENT = "BrazilFloodMap/0.2 (+https://igapo.tech/)"
+USER_AGENT = "SouthAmericaFloodMap/0.2 (+https://igapo.tech/)"
 
 UFS = [
     "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO",

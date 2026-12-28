@@ -58,7 +58,7 @@ def _get_session() -> requests.Session:
     sess = getattr(_THREAD_LOCAL, "session", None)
     if sess is None:
         sess = requests.Session()
-        sess.headers.update({"User-Agent": "BrazilFloodMap-Precompute/0.2 (+https://igapo.tech/)"})
+        sess.headers.update({"User-Agent": "SouthAmericaFloodMap-Precompute/0.2 (+https://igapo.tech/)"})
         _THREAD_LOCAL.session = sess
     return sess
 

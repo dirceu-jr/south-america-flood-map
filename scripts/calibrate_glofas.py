@@ -38,7 +38,7 @@ SF_DIR = ROOT / "input-data" / "03_CAMELS_BR_streamflow_selected_catchments"
 SNAP_CACHE_PATH = ROOT / "cache" / "glofas_snapping.json"
 PROD_OVERVIEW_URL = "https://brazil-flood-map.igapo-tech.workers.dev/api/overview"
 GLOFAS_API_URL = "https://flood-api.open-meteo.com/v1/flood"
-USER_AGENT = "BrazilFloodMap/0.2 (+https://igapo.tech/)"
+USER_AGENT = "SouthAmericaFloodMap/0.2 (+https://igapo.tech/)"
 
 BATCH_SIZE = 50
 MAX_CALLS_PER_WINDOW = 450

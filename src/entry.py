@@ -1,5 +1,5 @@
 """
-Cloudflare Python Worker entrypoint for Brazil Flood Map.
+Cloudflare Python Worker entrypoint for South America Flood Map.
 - HTTP API (`fetch`): Read-only flood overview & precomputed R2 DEM/HAND detail endpoints.
 - Cron Trigger (`scheduled`):
     * `*/30 * * * *`: Automated ANA HidroWebService OAuth + live telemetry refresh into R2.
