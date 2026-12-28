@@ -110,8 +110,6 @@ const TRANSLATIONS = {
     "inspector.closeTitle": "Fechar painel da bacia",
 
     "cs.title": "Perfil Transversal do Vale (A–A′)",
-    "cs.dragHint": "Arraste os pontos A / A′ no mapa para reposicionar",
-    "cs.emptyPrompt": "Selecione uma bacia no mapa ou na lista para visualizar o perfil e a inundação",
     "cs.meta": "Extensão {km} km{custom}",
     "cs.customSuffix": " · Corte A–A′ personalizado",
     "cs.unit": "Altura acima do rio (m)",
@@ -152,8 +150,6 @@ const TRANSLATIONS = {
     "sim.popUnavailable": "Dados populacionais indisponíveis",
 
     "hydro.title": "Telemetria ANA (48h) e Histórico",
-    "hydro.subtitleDefault": "Cota, vazão e períodos de retorno históricos",
-    "hydro.emptyPrompt": "Selecione uma bacia para ver a série telemétrica ANA (48h) e os limiares históricos",
     "hydro.subtitleLive": "Última leitura ANA: {ts} ({rel}) · {n} amostras em 48h",
     "hydro.subtitleOffline": "Estação sem transmissão telemétrica ativa; exibindo estatísticas históricas",
     "hydro.subtitleOfflineForecast": "Previsão modelada (7d) · sem estação telemétrica ativa",
@@ -347,8 +343,6 @@ const TRANSLATIONS = {
     "inspector.closeTitle": "Cerrar panel de la cuenca",
 
     "cs.title": "Perfil Transversal del Valle (A–A′)",
-    "cs.dragHint": "Arrastre los puntos A / A′ en el mapa para reposicionar",
-    "cs.emptyPrompt": "Seleccione una cuenca en el mapa o en la lista para visualizar el perfil y la inundación",
     "cs.meta": "Extensión {km} km{custom}",
     "cs.customSuffix": " · Corte A–A′ personalizado",
     "cs.unit": "Altura sobre el río (m)",
@@ -389,8 +383,6 @@ const TRANSLATIONS = {
     "sim.popUnavailable": "Datos poblacionales no disponibles",
 
     "hydro.title": "Telemetría ANA (48h) e Histórico",
-    "hydro.subtitleDefault": "Nivel, caudal y períodos de retorno históricos",
-    "hydro.emptyPrompt": "Seleccione una cuenca para ver la serie telemétrica ANA (48h) y los umbrales históricos",
     "hydro.subtitleLive": "Última lectura ANA: {ts} ({rel}) · {n} registros en 48h",
     "hydro.subtitleOffline": "Estación sin transmisión telemétrica activa; mostrando estadísticas históricas",
     "hydro.subtitleOfflineForecast": "Pronóstico modelado (7d) · sin estación telemétrica activa",
@@ -584,8 +576,6 @@ const TRANSLATIONS = {
     "inspector.closeTitle": "Close basin panel",
 
     "cs.title": "Valley Cross-Section (A–A′)",
-    "cs.dragHint": "Drag A / A′ handles on the map to relocate",
-    "cs.emptyPrompt": "Select a basin on the map or sidebar to view the valley profile and inundation",
     "cs.meta": "Span {km} km{custom}",
     "cs.customSuffix": " · Custom A–A′",
     "cs.unit": "Height above river (m)",
@@ -626,8 +616,6 @@ const TRANSLATIONS = {
     "sim.popUnavailable": "Population data unavailable",
 
     "hydro.title": "Live ANA 48h Telemetry & History",
-    "hydro.subtitleDefault": "Observed stage, discharge, and historical return periods",
-    "hydro.emptyPrompt": "Select a basin to view 48h ANA telemetry and historical thresholds",
     "hydro.subtitleLive": "Latest ANA reading: {ts} ({rel}) · {n} samples in 48h",
     "hydro.subtitleOffline": "Station has no active ANA telemetric feed; showing historical statistics",
     "hydro.subtitleOfflineForecast": "7-day modeled forecast · no active live gauge",

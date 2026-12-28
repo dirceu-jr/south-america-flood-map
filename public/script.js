@@ -91,8 +91,6 @@ function onLanguageChange() {
     updateGaugeMarkerTooltip(STATE.detail.meta);
     updateDynamicFloodVisuals();
     renderHydrographAndBaselines(STATE.detail);
-  } else {
-    renderEmptyInspectorState();
   }
 }
 
@@ -437,14 +435,12 @@ async function loadInitialData() {
     renderOverviewLayers();
     renderBasinList();
 
-    // Honor ?basin=...&level=... deep link when explicitly provided; otherwise stay on the All Brazil overview
+    // Honor ?basin=...&level=... deep link when explicitly provided; otherwise stay on the overview
     if (urlState.basin && STATE.catchmentsById.has(urlState.basin)) {
       await selectBasin(urlState.basin, {
         initialLevel: urlState.level,
         pushHistory: false,
       });
-    } else {
-      renderEmptyInspectorState();
     }
   } catch (err) {
     console.error(err);
@@ -1064,7 +1060,6 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
     STATE.liveWaterLevelM = liveWl;
 
     const slider = document.getElementById("stage-slider");
-    slider.disabled = false;
     const maxSlider = Math.max(12, Math.min(45, Math.ceil(bankfull * 3.5)));
     const targetWl =
       initialLevel != null ? Math.max(0, Math.min(maxSlider, initialLevel)) : liveWl;
@@ -1092,85 +1087,13 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
   }
 }
 
-function renderEmptyInspectorState() {
+function resetInspectorState() {
   STATE.fullRelief = false;
   STATE.customTransect = null;
-  STATE.waterLevelM = 3.0;
-  STATE.liveWaterLevelM = 3.0;
-
-  const zoomBtn = document.getElementById("btn-zoom-relief");
-  if (zoomBtn) zoomBtn.setAttribute("aria-pressed", "false");
-
-  const slider = document.getElementById("stage-slider");
-  slider.min = "0";
-  slider.max = "18";
-  slider.value = "3.0";
-  slider.disabled = true;
-  document.getElementById("stage-readout").textContent = "— m";
-  const badge = document.getElementById("stage-mode-badge");
-  badge.textContent = t("sim.modeBaseline");
-  badge.className = "mode-pill mode-live";
-  const fcBtn = document.getElementById("btn-preview-forecast");
-  fcBtn.hidden = true;
-  fcBtn.textContent = "";
-  fcBtn.title = "";
-  fcBtn.classList.remove("is-alert");
-  document.getElementById("btn-reset-live").hidden = true;
-  document.getElementById("transect-meta").textContent = t("cs.dragHint");
-  document.getElementById("hydrograph-subtitle").textContent = t("hydro.subtitleDefault");
-
-  const peakBadge = document.getElementById("forecast-peak-badge");
-  if (peakBadge) {
-    peakBadge.hidden = true;
-    peakBadge.textContent = "";
-    peakBadge.title = "";
-    peakBadge.classList.remove("is-alert");
-  }
-  const sevBadge = document.getElementById("severity-badge");
-  sevBadge.className = "severity-badge severity-offline";
-  sevBadge.textContent = "—";
-  sevBadge.removeAttribute("title");
-
-  for (const id of [
-    "metric-flood-area",
-    "metric-flood-pct",
-    "metric-overbank",
-    "metric-bankfull",
-    "metric-discharge",
-    "metric-q-ratio",
-    "metric-cota",
-    "metric-rain",
-    "metric-pop-risk",
-    "metric-pop-sub",
-    "baseline-years",
-  ]) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.textContent = "—";
-      el.style.color = "";
-    }
-  }
-  document.getElementById("baseline-meter").innerHTML = "";
-  document.getElementById("station-facts").innerHTML = "";
-
   STATE.crossSectionPlot = null;
   STATE.hydrographPlot = null;
-
-  const csSvg = document.getElementById("cross-section-svg");
-  csSvg.innerHTML = "";
-  csSvg.classList.remove("is-interactive");
   hideCrossSectionHover();
-  const csEmpty = document.getElementById("cross-section-empty");
-  csEmpty.textContent = t("cs.emptyPrompt");
-  csEmpty.hidden = false;
-
-  const hySvg = document.getElementById("hydrograph-svg");
-  hySvg.innerHTML = "";
-  hySvg.classList.remove("is-interactive");
   hideHydrographHover();
-  const hyEmpty = document.getElementById("hydrograph-empty");
-  hyEmpty.textContent = t("hydro.emptyPrompt");
-  hyEmpty.hidden = false;
 }
 
 function clearSelectedBasinView({ syncUrl = false } = {}) {
@@ -1192,7 +1115,7 @@ function clearSelectedBasinView({ syncUrl = false } = {}) {
   areaBadge.hidden = true;
   document.getElementById("legend-bankfull-label").textContent = t("map.legend.gaugeDefault");
   setInspectorVisible(false);
-  renderEmptyInspectorState();
+  resetInspectorState();
   if (syncUrl) {
     syncUrlState({ push: true });
   }
@@ -1602,7 +1525,6 @@ function getActiveTransectProfile() {
 // --- Valley Cross-Section SVG (Directly modeled after example-of-user-interface.png) ---
 function renderCrossSection() {
   if (!STATE.detail) return;
-  document.getElementById("cross-section-empty").hidden = true;
   const svg = document.getElementById("cross-section-svg");
   const tr = getActiveTransectProfile();
   const bankfull = STATE.detail.meta.bankfull_depth_m || 2.5;
