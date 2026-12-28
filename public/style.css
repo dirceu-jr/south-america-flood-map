@@ -634,6 +634,63 @@ img {
   display: none;
 }
 
+.map-error {
+  position: absolute;
+  inset: 12px auto auto 50%;
+  transform: translateX(-50%);
+  z-index: 610;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: calc(100% - 24px);
+  background: rgba(254, 242, 242, 0.96);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  box-shadow: 0 4px 14px rgba(153, 27, 27, 0.14);
+  padding: 8px 10px 8px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  backdrop-filter: blur(6px);
+}
+
+.map-error[hidden] {
+  display: none;
+}
+
+.map-error > svg {
+  flex: none;
+  color: var(--gauge-red);
+}
+
+.map-error-text {
+  min-inline-size: 0;
+}
+
+.map-error-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #991b1b;
+  cursor: pointer;
+}
+
+.map-error-close:hover {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.map-error-close:focus-visible {
+  outline: 2px solid var(--gauge-red);
+  outline-offset: 1px;
+}
+
 .spinner {
   inline-size: 14px;
   block-size: 14px;

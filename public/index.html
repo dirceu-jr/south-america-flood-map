@@ -145,6 +145,25 @@
             <span class="spinner" aria-hidden="true"></span>
             <span id="map-loading-text" data-i18n="map.loadingDefault">Calculando relevo e área inundada…</span>
           </div>
+          <div id="map-error" class="map-error" role="alert" hidden>
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" />
+              <path d="M8 4.8v3.7" />
+              <circle cx="8" cy="11.2" r="0.7" fill="currentColor" stroke="none" />
+            </svg>
+            <span id="map-error-text" class="map-error-text"></span>
+            <button
+              type="button"
+              id="btn-map-error-close"
+              class="map-error-close"
+              data-i18n-aria="map.errorCloseAria"
+              aria-label="Fechar aviso de erro"
+            >
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+          </div>
           <div
             id="forecast-playback-bar"
             class="forecast-playback-bar"

@@ -39,6 +39,7 @@ const STATE = {
   hydrographPlot: null,
   forecastDayOffset: 0, // 0 = live today, 1..7 = forecast days +1..+7
   playbackTimer: null,
+  mapError: null, // { key, vars } when an error alert is displayed on the map
 };
 
 // Leaflet layers & handles
@@ -91,6 +92,9 @@ function onLanguageChange() {
     updateGaugeMarkerTooltip(STATE.detail.meta);
     updateDynamicFloodVisuals();
     renderHydrographAndBaselines(STATE.detail);
+  }
+  if (STATE.mapError) {
+    showMapError(STATE.mapError.key, STATE.mapError.vars);
   }
 }
 
@@ -324,6 +328,10 @@ function bindUI() {
   const closeInspectorBtn = document.getElementById("btn-inspector-close");
   if (closeInspectorBtn) {
     closeInspectorBtn.addEventListener("click", goToBrazilOverview);
+  }
+  const closeMapErrorBtn = document.getElementById("btn-map-error-close");
+  if (closeMapErrorBtn) {
+    closeMapErrorBtn.addEventListener("click", hideMapError);
   }
   document.getElementById("brand-home-link").addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1023,10 +1031,27 @@ function setInspectorVisible(visible) {
   }
 }
 
+function showMapError(key, vars = {}) {
+  STATE.mapError = { key, vars };
+  const banner = document.getElementById("map-error");
+  const textEl = document.getElementById("map-error-text");
+  if (!banner || !textEl) return;
+  textEl.textContent = t(key, vars);
+  banner.hidden = false;
+}
+
+function hideMapError() {
+  STATE.mapError = null;
+  const banner = document.getElementById("map-error");
+  if (banner) banner.hidden = true;
+}
+
 async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } = {}) {
   stopForecastPlayback();
+  hideMapError();
   const nextId = String(gaugeId);
-  const changed = nextId !== STATE.selectedId;
+  const prevId = STATE.selectedId;
+  const changed = nextId !== prevId;
   STATE.selectedId = nextId;
   STATE.customTransect = null;
   STATE.fullRelief = false;
@@ -1035,6 +1060,7 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
   refreshOverviewLayerStyles();
 
   const summary = STATE.catchmentsById.get(STATE.selectedId);
+  const basinLabel = summary ? summary.gauge_name : nextId;
   if (summary) {
     document.getElementById("map-basin-subtitle").textContent = `${summary.gauge_name} · ${
       summary.rio_nome || summary.gauge_region
@@ -1049,7 +1075,11 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
   setMapLoading(true, t("map.loadingBasin"));
   try {
     const resp = await fetch(`/api/catchment/${encodeURIComponent(nextId)}/detail`);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) {
+      const err = new Error(`HTTP ${resp.status}`);
+      err.status = resp.status;
+      throw err;
+    }
     const detail = await resp.json();
     if (STATE.selectedId !== nextId) return;
     STATE.detail = detail;
@@ -1079,9 +1109,32 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
     syncUrlState({ push: pushHistory && changed });
   } catch (err) {
     console.error("Basin detail error:", err);
-    document.getElementById("map-basin-subtitle").textContent = t("map.loadError");
+    if (STATE.selectedId !== nextId) return;
+
+    // Roll back selection state so failed requests don't leave a broken selection highlighted
+    STATE.selectedId = prevId && STATE.detail?.gauge_id === prevId ? prevId : null;
+    highlightActiveListItem();
+    refreshOverviewLayerStyles();
+    if (STATE.detail && STATE.selectedId === STATE.detail.gauge_id) {
+      updateSelectedBasinStaticLabels(STATE.detail);
+    } else {
+      document.getElementById("map-basin-subtitle").textContent = t("map.selectPrompt");
+      const areaBadge = document.getElementById("map-area-badge");
+      areaBadge.textContent = "";
+      areaBadge.hidden = true;
+    }
+
+    if (err.status === 503) {
+      showMapError("map.loadError503", { basin: basinLabel });
+    } else if (err.status === 404) {
+      showMapError("map.loadError404", { basin: basinLabel });
+    } else if (typeof err.status === "number") {
+      showMapError("map.loadErrorStatus", { basin: basinLabel });
+    } else {
+      showMapError("map.loadErrorNetwork", { basin: basinLabel });
+    }
   } finally {
-    if (STATE.selectedId === nextId || !STATE.selectedId) {
+    if (STATE.selectedId === nextId || !STATE.selectedId || STATE.selectedId === prevId) {
       setMapLoading(false);
     }
   }
@@ -1097,6 +1150,7 @@ function resetInspectorState() {
 }
 
 function clearSelectedBasinView({ syncUrl = false } = {}) {
+  hideMapError();
   STATE.selectedId = null;
   STATE.detail = null;
   STATE.handGrid = null;
