@@ -70,7 +70,7 @@ All processed baseline files in `public/data/` (catchment geometries, flood thre
 npx wrangler login
 
 # 2. Create the R2 bucket referenced in wrangler.jsonc
-npx wrangler r2 bucket create brazil-flood-map-data
+npx wrangler r2 bucket create south-america-flood-map-data
 
 # 3. Initial deploy — creates the Worker, publishes Static Assets, and registers Cron Triggers
 uv run pywrangler deploy
@@ -84,7 +84,7 @@ npx wrangler secret put ANA_SENHA
 # 5. Precompute all 897 HAND terrain grids (~3-4 min, resumable) and upload them to R2
 #    (If cache/hand/*_v2.json already exists locally, pass --upload-only instead of --all --upload-r2)
 uv run --with numpy --with pillow --with requests \
-  python scripts/precompute_hand.py --all --workers 6 --upload-r2 --bucket brazil-flood-map-data
+  python scripts/precompute_hand.py --all --workers 6 --upload-r2 --bucket south-america-flood-map-data
 
 # 6. (Optional) Seed live ANA + GloFAS data immediately without waiting for the next Cron
 #    Requires ADMIN_TOKEN to be set in Step 4; wait ~65s between glofas1 and glofas2
@@ -167,7 +167,7 @@ python3 scripts/calibrate_glofas.py
 
 # 5. Upload precomputed HAND JSON packages to R2 and deploy updated Static Assets
 uv run --with numpy --with pillow --with requests \
-  python scripts/precompute_hand.py --upload-only --bucket brazil-flood-map-data
+  python scripts/precompute_hand.py --upload-only --bucket south-america-flood-map-data
 uv run pywrangler deploy
 ```
 

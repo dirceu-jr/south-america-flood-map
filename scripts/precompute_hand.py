@@ -6,8 +6,8 @@ Computes HAND JSON packages locally using AWS Terrarium 30m tiles + catchment bo
 `cache/hand/{gauge_id}_v2.json`.
 
 Usage (with uv — no extra virtualenv setup required):
-  uv run --with numpy --with pillow --with requests python scripts/precompute_hand.py --all --workers 6 --upload-r2 --bucket brazil-flood-map-data
-  uv run --with numpy --with pillow --with requests python scripts/precompute_hand.py --upload-only --bucket brazil-flood-map-data
+  uv run --with numpy --with pillow --with requests python scripts/precompute_hand.py --all --workers 6 --upload-r2 --bucket south-america-flood-map-data
+  uv run --with numpy --with pillow --with requests python scripts/precompute_hand.py --upload-only --bucket south-america-flood-map-data
   uv run --with numpy --with pillow --with requests python scripts/precompute_hand.py 64380000 58040000 --upload-r2 --local
 """
 
@@ -209,6 +209,9 @@ def _precompute_one(
 
 
 def _resolve_wrangler_cmd() -> list[str]:
+    local_wrangler = ROOT / "node_modules" / ".bin" / "wrangler"
+    if local_wrangler.exists():
+        return [str(local_wrangler)]
     if shutil.which("wrangler"):
         return ["wrangler"]
     if shutil.which("npx"):
@@ -289,7 +292,7 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="Recompute even if cache/hand/{id}_v2.json exists")
     parser.add_argument("--upload-r2", action="store_true", help="Upload cached HAND files to Cloudflare R2")
     parser.add_argument("--upload-only", action="store_true", help="Skip computation and only upload existing files to R2")
-    parser.add_argument("--bucket", default="brazil-flood-map-data", help="Cloudflare R2 bucket name")
+    parser.add_argument("--bucket", default="south-america-flood-map-data", help="Cloudflare R2 bucket name")
     parser.add_argument("--local", action="store_true", help="Upload to local Wrangler dev R2 instead of remote")
     args = parser.parse_args()
 

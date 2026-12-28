@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 META_PATH = ROOT / "public" / "data" / "catchments_metadata.json"
 SF_DIR = ROOT / "input-data" / "03_CAMELS_BR_streamflow_selected_catchments"
 SNAP_CACHE_PATH = ROOT / "cache" / "glofas_snapping.json"
-PROD_OVERVIEW_URL = "https://brazil-flood-map.igapo-tech.workers.dev/api/overview"
+PROD_OVERVIEW_URL = "https://south-america-flood-map.igapo-tech.workers.dev/api/overview"
 GLOFAS_API_URL = "https://flood-api.open-meteo.com/v1/flood"
 USER_AGENT = "SouthAmericaFloodMap/0.2 (+https://igapo.tech/)"
 

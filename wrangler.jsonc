@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "brazil-flood-map",
+  "name": "south-america-flood-map",
   "main": "src/entry.py",
   "compatibility_date": "2026-12-12",
   "compatibility_flags": [
@@ -18,7 +18,7 @@
   "r2_buckets": [
     {
       "binding": "FLOOD_DATA",
-      "bucket_name": "brazil-flood-map-data"
+      "bucket_name": "south-america-flood-map-data"
     }
   ],
   // Automated ANA telemetry (every 30 min) + Open-Meteo GloFAS 7-day forecasts
