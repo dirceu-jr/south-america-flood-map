@@ -223,7 +223,13 @@
         </div>
       </section>
 
-      <section class="inspector-column" aria-label="Análise hidrológica da bacia selecionada">
+      <section
+        class="inspector-column"
+        id="inspector-column"
+        hidden
+        data-i18n-aria="inspector.aria"
+        aria-label="Análise hidrológica da bacia selecionada"
+      >
         <article class="card cross-section-card" aria-labelledby="cross-section-title">
           <div class="card-header">
             <div class="card-title-group">
@@ -233,6 +239,19 @@
             <div class="cross-section-tools">
               <span class="unit-label" data-i18n="cs.unit">Altura acima do rio (m)</span>
               <button type="button" id="btn-zoom-relief" class="chip-btn" aria-pressed="false" data-i18n="cs.fullRelief">Relevo Total</button>
+              <button
+                type="button"
+                id="btn-inspector-close"
+                class="dialog-close-btn inspector-close-btn"
+                data-i18n-aria="inspector.closeAria"
+                data-i18n-title="inspector.closeTitle"
+                aria-label="Fechar painel da bacia e voltar à visão geral"
+                title="Fechar painel da bacia"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>
             </div>
           </div>
 

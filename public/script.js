@@ -323,6 +323,10 @@ function bindUI() {
     map.flyToBounds(BRAZIL_BOUNDS, { padding: [18, 18], duration: 0.9 });
   };
   document.getElementById("btn-overview").addEventListener("click", goToBrazilOverview);
+  const closeInspectorBtn = document.getElementById("btn-inspector-close");
+  if (closeInspectorBtn) {
+    closeInspectorBtn.addEventListener("click", goToBrazilOverview);
+  }
   document.getElementById("brand-home-link").addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -1004,6 +1008,20 @@ function updateSelectedBasinStaticLabels(detail) {
   }
 }
 
+function setInspectorVisible(visible) {
+  const col = document.getElementById("inspector-column");
+  if (!col) return;
+  const nextHidden = !visible;
+  if (col.hidden === nextHidden) return;
+  col.hidden = nextHidden;
+  if (visible) {
+    col.scrollTop = 0;
+  }
+  if (map) {
+    map.invalidateSize({ animate: false });
+  }
+}
+
 async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } = {}) {
   stopForecastPlayback();
   const nextId = String(gaugeId);
@@ -1029,9 +1047,10 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
 
   setMapLoading(true, t("map.loadingBasin"));
   try {
-    const resp = await fetch(`/api/catchment/${encodeURIComponent(STATE.selectedId)}/detail`);
+    const resp = await fetch(`/api/catchment/${encodeURIComponent(nextId)}/detail`);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const detail = await resp.json();
+    if (STATE.selectedId !== nextId) return;
     STATE.detail = detail;
     STATE.handGrid = decodeUint16Base64(detail.hand.hand_u16_cm_b64);
 
@@ -1053,6 +1072,7 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
     document.getElementById("btn-fit-basin").hidden = false;
     document.getElementById("hand-estimate-pill").hidden = false;
 
+    setInspectorVisible(true);
     mountBasinMapLayers(detail);
     updateDynamicFloodVisuals({ syncUrl: false });
     renderHydrographAndBaselines(detail);
@@ -1061,7 +1081,9 @@ async function selectBasin(gaugeId, { initialLevel = null, pushHistory = true } 
     console.error("Basin detail error:", err);
     document.getElementById("map-basin-subtitle").textContent = t("map.loadError");
   } finally {
-    setMapLoading(false);
+    if (STATE.selectedId === nextId || !STATE.selectedId) {
+      setMapLoading(false);
+    }
   }
 }
 
@@ -1164,6 +1186,7 @@ function clearSelectedBasinView({ syncUrl = false } = {}) {
   areaBadge.textContent = "";
   areaBadge.hidden = true;
   document.getElementById("legend-bankfull-label").textContent = t("map.legend.gaugeDefault");
+  setInspectorVisible(false);
   renderEmptyInspectorState();
   if (syncUrl) {
     syncUrlState({ push: true });

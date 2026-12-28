@@ -104,6 +104,10 @@ const TRANSLATIONS = {
     "playback.today": "Hoje",
     "playback.forecastLabel": "Previsão",
 
+    "inspector.aria": "Análise hidrológica da bacia selecionada",
+    "inspector.closeAria": "Fechar painel da bacia e voltar à visão geral",
+    "inspector.closeTitle": "Fechar painel da bacia",
+
     "cs.title": "Perfil Transversal do Vale (A–A′)",
     "cs.dragHint": "Arraste os pontos A / A′ no mapa para reposicionar",
     "cs.emptyPrompt": "Selecione uma bacia no mapa ou na lista para visualizar o perfil e a inundação",
@@ -336,6 +340,10 @@ const TRANSLATIONS = {
     "playback.today": "Hoy",
     "playback.forecastLabel": "Pronóstico",
 
+    "inspector.aria": "Análisis hidrológico de la cuenca seleccionada",
+    "inspector.closeAria": "Cerrar panel de la cuenca y volver a la vista general",
+    "inspector.closeTitle": "Cerrar panel de la cuenca",
+
     "cs.title": "Perfil Transversal del Valle (A–A′)",
     "cs.dragHint": "Arrastre los puntos A / A′ en el mapa para reposicionar",
     "cs.emptyPrompt": "Seleccione una cuenca en el mapa o en la lista para visualizar el perfil y la inundación",
@@ -567,6 +575,10 @@ const TRANSLATIONS = {
     "playback.pauseAria": "Pause 7-day forecast",
     "playback.today": "Today",
     "playback.forecastLabel": "Forecast",
+
+    "inspector.aria": "Hydrological analysis for the selected basin",
+    "inspector.closeAria": "Close basin panel and return to overview",
+    "inspector.closeTitle": "Close basin panel",
 
     "cs.title": "Valley Cross-Section (A–A′)",
     "cs.dragHint": "Drag A / A′ handles on the map to relocate",
