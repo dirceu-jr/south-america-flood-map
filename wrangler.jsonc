@@ -6,6 +6,8 @@
   "compatibility_flags": [
     "python_workers"
   ],
+  "workers_dev": false,
+  "preview_urls": false,
   // Serve frontend & static CAMELS-BR baseline data from ./public at the edge
   "assets": {
     "directory": "./public",
