@@ -1,7 +1,6 @@
 /* Lightweight zero-dependency i18n (pt-BR default + South American es + en) for South America Live Flood Map */
 
 const I18N_STORAGE_KEY = "south-america-flood-map-lang";
-const I18N_LEGACY_STORAGE_KEY = "brazil-flood-map-lang";
 
 const TRANSLATIONS = {
   "pt-BR": {
@@ -717,7 +716,7 @@ const I18N = {
   listeners: [],
 
   init() {
-    const saved = localStorage.getItem(I18N_STORAGE_KEY) || localStorage.getItem(I18N_LEGACY_STORAGE_KEY);
+    const saved = localStorage.getItem(I18N_STORAGE_KEY);
     if (saved && TRANSLATIONS[saved]) {
       this.lang = saved;
     } else {
