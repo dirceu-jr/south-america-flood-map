@@ -207,19 +207,49 @@
         </div>
 
         <div class="legend-bar" data-i18n-aria="map.legendAria" aria-label="Legenda do mapa">
-          <span class="legend-item">
-            <span class="swatch swatch-water" aria-hidden="true"></span>
-            <span data-i18n="map.legend.water">Área potencialmente alagável (estimativa)</span>
-          </span>
-          <span class="legend-item">
-            <span class="swatch swatch-terrain" aria-hidden="true"></span>
-            <span data-i18n="map.legend.terrain">Planície de inundação e relevo</span>
-          </span>
-          <span class="legend-item">
-            <span class="swatch swatch-gauge" aria-hidden="true"></span>
-            <span id="legend-bankfull-label" data-i18n="map.legend.gaugeDefault">Estação ANA / Calha cheia</span>
-          </span>
-          <span class="legend-hint" data-i18n-html="map.legend.hint">Arraste <strong>A</strong> ou <strong>A&prime;</strong> no mapa para cortar qualquer vale</span>
+          <div id="legend-overview" class="legend-group">
+            <span class="legend-item">
+              <span class="swatch swatch-dot swatch-severe" aria-hidden="true"></span>
+              <span data-i18n="severity.severe">Cheia Severa</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-dot swatch-flood" aria-hidden="true"></span>
+              <span data-i18n="severity.flood">Inundação</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-dot swatch-attention" aria-hidden="true"></span>
+              <span data-i18n="severity.attention">Atenção</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-dot swatch-normal" aria-hidden="true"></span>
+              <span data-i18n="severity.normal">Normal</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-dot swatch-offline" aria-hidden="true"></span>
+              <span data-i18n="severity.offline">Sem Telemetria</span>
+            </span>
+            <span class="legend-hint" data-i18n="map.legend.overviewHint">Clique em uma bacia para explorar a inundação estimada</span>
+          </div>
+
+          <div id="legend-detail" class="legend-group" hidden>
+            <span class="legend-item">
+              <span class="swatch swatch-water" aria-hidden="true"></span>
+              <span data-i18n="map.legend.water">Área potencialmente alagável (estimativa)</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-terrain" aria-hidden="true"></span>
+              <span data-i18n="map.legend.terrain">Planície de inundação e relevo</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-streams" aria-hidden="true"></span>
+              <span data-i18n="map.toggle.streams">Drenagem</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-gauge" aria-hidden="true"></span>
+              <span id="legend-bankfull-label" data-i18n="map.legend.gaugeDefault">Estação ANA / Calha cheia</span>
+            </span>
+            <span class="legend-hint" data-i18n-html="map.legend.hint">Arraste <strong>A</strong> ou <strong>A&prime;</strong> no mapa para cortar qualquer vale</span>
+          </div>
         </div>
       </section>
 

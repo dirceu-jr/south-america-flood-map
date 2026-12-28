@@ -1009,6 +1009,11 @@ function updateSelectedBasinStaticLabels(detail) {
 }
 
 function setInspectorVisible(visible) {
+  const legendOverview = document.getElementById("legend-overview");
+  const legendDetail = document.getElementById("legend-detail");
+  if (legendOverview) legendOverview.hidden = visible;
+  if (legendDetail) legendDetail.hidden = !visible;
+
   const col = document.getElementById("inspector-column");
   if (!col) return;
   const nextHidden = !visible;
