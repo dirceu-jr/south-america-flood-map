@@ -1,4 +1,4 @@
-/* Brazil Live Flood Map — CAMELS-BR × ANA HidroWebService × Real DEM/HAND */
+/* South America Live Flood Map — CAMELS-BR × ANA HidroWebService × Real DEM/HAND */
 
 const t = (key, vars) => window.I18N.t(key, vars);
 const fmtNum = (val, dec = 1) => window.I18N.fmtNum(val, dec);

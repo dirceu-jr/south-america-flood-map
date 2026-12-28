@@ -1,12 +1,13 @@
-/* Lightweight zero-dependency i18n (pt-BR default + South American es + en) for Brazil Live Flood Map */
+/* Lightweight zero-dependency i18n (pt-BR default + South American es + en) for South America Live Flood Map */
 
-const I18N_STORAGE_KEY = "brazil-flood-map-lang";
+const I18N_STORAGE_KEY = "south-america-flood-map-lang";
+const I18N_LEGACY_STORAGE_KEY = "brazil-flood-map-lang";
 
 const TRANSLATIONS = {
   "pt-BR": {
-    "meta.title": "Mapa de Áreas Inundadas do Brasil",
+    "meta.title": "Mapa de Áreas Inundadas da América do Sul",
     "brand.title": "Mapa de Áreas Inundadas",
-    "brand.homeAria": "Mapa de Áreas Inundadas — Ver todo o Brasil",
+    "brand.homeAria": "Mapa de Áreas Inundadas — Visão geral",
 
     "kpi.groupAria": "Filtrar bacias por situação de cheia ao vivo",
     "kpi.flood": "Inundação",
@@ -44,7 +45,7 @@ const TRANSLATIONS = {
     "sidebar.searchLabel": "Buscar rio, município, UF ou código da estação ANA",
     "sidebar.searchPlaceholder": "Buscar rio, cidade, UF ou código ANA…",
     "sidebar.loadingBasins": "Carregando bacias…",
-    "sidebar.allBrazil": "Ver todo o Brasil",
+    "sidebar.overview": "Visão geral",
     "sidebar.listAria": "Bacias ordenadas por severidade de cheia",
     "sidebar.countOne": "1 bacia",
     "sidebar.countMany": "{n} bacias",
@@ -75,7 +76,7 @@ const TRANSLATIONS = {
     "map.basemap.light": "Claro",
     "map.basemap.terrain": "Relevo",
     "map.basemap.satellite": "Satélite",
-    "map.regionAria": "Mapa interativo mostrando bacias brasileiras e áreas inundadas",
+    "map.regionAria": "Mapa interativo mostrando bacias hidrográficas e áreas inundadas",
     "map.loadingDefault": "Calculando relevo e área inundada…",
     "map.loadingInitial": "Carregando bacias e telemetria ANA ao vivo…",
     "map.loadingBasin": "Carregando relevo e calculando inundação…",
@@ -236,9 +237,9 @@ const TRANSLATIONS = {
   },
 
   es: {
-    "meta.title": "Mapa de Áreas Inundables de Brasil",
+    "meta.title": "Mapa de Áreas Inundables de Sudamérica",
     "brand.title": "Mapa de Áreas Inundables",
-    "brand.homeAria": "Mapa de Áreas Inundables — Ver todo Brasil",
+    "brand.homeAria": "Mapa de Áreas Inundables — Vista general",
 
     "kpi.groupAria": "Filtrar cuencas por situación hidrológica en vivo",
     "kpi.flood": "Inundación",
@@ -276,7 +277,7 @@ const TRANSLATIONS = {
     "sidebar.searchLabel": "Buscar río, ciudad, estado (UF) o código de estación ANA",
     "sidebar.searchPlaceholder": "Buscar río, ciudad, UF o código ANA…",
     "sidebar.loadingBasins": "Cargando cuencas…",
-    "sidebar.allBrazil": "Ver todo Brasil",
+    "sidebar.overview": "Vista general",
     "sidebar.listAria": "Cuencas ordenadas por severidad de crecida",
     "sidebar.countOne": "1 cuenca",
     "sidebar.countMany": "{n} cuencas",
@@ -307,7 +308,7 @@ const TRANSLATIONS = {
     "map.basemap.light": "Claro",
     "map.basemap.terrain": "Relieve",
     "map.basemap.satellite": "Satélite",
-    "map.regionAria": "Mapa interactivo con cuencas de Brasil y áreas estimadas de inundación",
+    "map.regionAria": "Mapa interactivo con cuencas hidrográficas y áreas estimadas de inundación",
     "map.loadingDefault": "Calculando relieve y área estimada…",
     "map.loadingInitial": "Cargando cuencas y telemetría ANA en vivo…",
     "map.loadingBasin": "Cargando relieve y calculando inundación…",
@@ -468,9 +469,9 @@ const TRANSLATIONS = {
   },
 
   en: {
-    "meta.title": "Brazil Live Flood Map",
-    "brand.title": "Brazil Live Flood Map",
-    "brand.homeAria": "Brazil Live Flood Map — All Brazil View",
+    "meta.title": "South America Live Flood Map",
+    "brand.title": "South America Live Flood Map",
+    "brand.homeAria": "South America Live Flood Map — Overview",
 
     "kpi.groupAria": "Filter basins by live flood status",
     "kpi.flood": "Flooding",
@@ -508,7 +509,7 @@ const TRANSLATIONS = {
     "sidebar.searchLabel": "Search river, city, state, or ANA gauge code",
     "sidebar.searchPlaceholder": "Search river, city, UF, or gauge ID…",
     "sidebar.loadingBasins": "Loading basins…",
-    "sidebar.allBrazil": "All Brazil View",
+    "sidebar.overview": "Overview",
     "sidebar.listAria": "Catchments sorted by flood severity",
     "sidebar.countOne": "1 catchment",
     "sidebar.countMany": "{n} catchments",
@@ -539,7 +540,7 @@ const TRANSLATIONS = {
     "map.basemap.light": "Light",
     "map.basemap.terrain": "Terrain",
     "map.basemap.satellite": "Satellite",
-    "map.regionAria": "Interactive map showing Brazilian basins and flooded areas",
+    "map.regionAria": "Interactive map showing river basins and estimated flooded areas",
     "map.loadingDefault": "Computing terrain and flooded area…",
     "map.loadingInitial": "Loading basins and live ANA telemetry…",
     "map.loadingBasin": "Loading terrain and computing flood extent…",
@@ -716,7 +717,7 @@ const I18N = {
   listeners: [],
 
   init() {
-    const saved = localStorage.getItem(I18N_STORAGE_KEY);
+    const saved = localStorage.getItem(I18N_STORAGE_KEY) || localStorage.getItem(I18N_LEGACY_STORAGE_KEY);
     if (saved && TRANSLATIONS[saved]) {
       this.lang = saved;
     } else {

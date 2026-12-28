@@ -1,6 +1,6 @@
-# Brazil Flood Map
+# South America Flood Map
 
-Interactive flood monitoring, 7-day forecasting, and inundation mapping web application for Brazil, deployed on **Cloudflare Python Workers + Static Assets + R2**, combining **CAMELS-BR v1.2** catchment baselines, automated **ANA HidroWebService** live telemetry, **Open-Meteo Flood API (GloFAS v4)** 7-day ensemble river forecasts, **WorldPop 2025** population exposure curves, and precomputed **30 m DEM / HAND** (Height Above Nearest Drainage) terrain modeling.
+Interactive flood monitoring, 7-day forecasting, and inundation mapping web application for South America (currently covering Brazil), deployed on **Cloudflare Python Workers + Static Assets + R2**, combining **CAMELS-BR v1.2** catchment baselines, automated **ANA HidroWebService** live telemetry, **Open-Meteo Flood API (GloFAS v4)** 7-day ensemble river forecasts, **WorldPop 2025** population exposure curves, and precomputed **30 m DEM / HAND** (Height Above Nearest Drainage) terrain modeling.
 
 ## Features
 
@@ -19,7 +19,7 @@ Interactive flood monitoring, 7-day forecasting, and inundation mapping web appl
 ## Project Structure
 
 ```text
-brazil-flood-map/
+south-america-flood-map/
 ├── wrangler.jsonc              # Cloudflare Workers config (Python runtime, Assets, R2, Cron, Observability)
 ├── pyproject.toml              # Python Worker config (stdlib-only runtime; workers-py dev CLI)
 ├── .dev.vars.example           # Local Worker secret template (ANA_IDENTIFICADOR, ANA_SENHA)
